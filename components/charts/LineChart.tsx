@@ -2,13 +2,14 @@
 
 import React from 'react';
 import { LineChart as RechartsLineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import type { ChartDatum, ChartValue } from './types';
 
 export interface LineChartProps {
-  data: any[];
+  data: ChartDatum[];
   categories: string[];
   index: string;
   colors?: string[];
-  valueFormatter?: (value: any) => string;
+  valueFormatter?: (value: ChartValue) => string;
   className?: string;
   height?: number;
 }

@@ -86,7 +86,7 @@ export const tasks: Task[] = [
     assignedById: 'e004',
     dueDate: '2024-07-15',
     priority: 'Medium',
-    status: 'Planning' as any, // Not Started
+    status: 'Not Started',
     tags: ['Content'],
   },
   {

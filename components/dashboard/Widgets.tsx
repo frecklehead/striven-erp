@@ -57,7 +57,7 @@ export function DashboardWidgets() {
             data={revenueData}
             categories={['Revenue']}
             index="name"
-            valueFormatter={(v) => `$${v.toLocaleString()}`}
+            valueFormatter={(v) => `$${Number(v).toLocaleString()}`}
             height={240}
           />
         </WidgetCard>
@@ -87,7 +87,7 @@ export function DashboardWidgets() {
           categories={['value']}
           index="name"
           colors={['var(--accent)']}
-          valueFormatter={(v) => `$${v.toLocaleString()}`}
+          valueFormatter={(v) => `$${Number(v).toLocaleString()}`}
           height={200}
         />
       </WidgetCard>

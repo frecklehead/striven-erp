@@ -14,7 +14,16 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     
     const [internalVal, setInternalVal] = useState('');
     const innerRef = useRef<HTMLInputElement>(null);
-    const resolvedRef = (ref as any) || innerRef;
+
+    // Keep a local ref for focus/clear and still forward the node to the caller's ref.
+    const setRefs = (node: HTMLInputElement | null) => {
+      innerRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+      }
+    };
 
     const isControlled = value !== undefined;
     const currentVal = isControlled ? value : internalVal;
@@ -30,9 +39,9 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       if (!isControlled) {
         setInternalVal('');
       }
-      if (resolvedRef.current) {
-        resolvedRef.current.value = '';
-        resolvedRef.current.focus();
+      if (innerRef.current) {
+        innerRef.current.value = '';
+        innerRef.current.focus();
       }
       onClear && onClear();
     };
@@ -41,7 +50,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       <div className={cn("relative flex items-center w-full", className)}>
         <Search className="absolute left-3 h-4 w-4 text-[var(--text-muted)]" />
         <input
-          ref={resolvedRef}
+          ref={setRefs}
           value={value}
           onChange={handleChange}
           className="flex h-10 w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] pl-9 pr-10 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-colors"

@@ -33,7 +33,7 @@ export default function ReportsPage() {
               categories={['Revenue']}
               index="name"
               height={350}
-              valueFormatter={(v) => `$${v.toLocaleString()}`}
+              valueFormatter={(v) => `$${Number(v).toLocaleString()}`}
             />
           </div>
 
@@ -45,7 +45,7 @@ export default function ReportsPage() {
                 category="value"
                 index="name"
                 height={300}
-                valueFormatter={(v) => `$${v.toLocaleString()}`}
+                valueFormatter={(v) => `$${Number(v).toLocaleString()}`}
               />
             </div>
             <div className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-6 shadow-sm flex flex-col justify-center items-center text-center">
@@ -70,7 +70,7 @@ export default function ReportsPage() {
               index="stage"
               colors={['var(--success)']}
               height={300}
-              valueFormatter={(v) => `$${v.toLocaleString()}`}
+              valueFormatter={(v) => `$${Number(v).toLocaleString()}`}
             />
           </div>
         </div>
