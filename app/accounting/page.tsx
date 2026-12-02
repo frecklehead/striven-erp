@@ -42,7 +42,7 @@ export default function AccountingPage() {
                 data={accountBalances}
                 category="value"
                 index="name"
-                valueFormatter={(v) => `$${v.toLocaleString()}`}
+                valueFormatter={(v) => `$${Number(v).toLocaleString()}`}
                 height={260}
               />
             </div>

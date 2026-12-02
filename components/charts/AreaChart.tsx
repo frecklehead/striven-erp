@@ -2,13 +2,14 @@
 
 import React from 'react';
 import { AreaChart as RechartsAreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import type { ChartDatum, ChartValue } from './types';
 
 export interface AreaChartProps {
-  data: any[];
+  data: ChartDatum[];
   categories: string[];
   index: string;
   colors?: string[];
-  valueFormatter?: (value: any) => string;
+  valueFormatter?: (value: ChartValue) => string;
   className?: string;
   height?: number;
 }

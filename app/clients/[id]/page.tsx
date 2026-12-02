@@ -46,7 +46,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
               categories={['Revenue']}
               index="name"
               height={300}
-              valueFormatter={(v) => `$${v.toLocaleString()}`}
+              valueFormatter={(v) => `$${Number(v).toLocaleString()}`}
             />
           </div>
         </div>

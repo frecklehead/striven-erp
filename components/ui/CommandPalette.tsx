@@ -75,7 +75,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean, onClose: 
 
           {query && !hasResults && (
             <div className="text-center py-10">
-              <p className="text-[var(--text-secondary)]">No results found for "{query}"</p>
+              <p className="text-[var(--text-secondary)]">No results found for &quot;{query}&quot;</p>
             </div>
           )}
 

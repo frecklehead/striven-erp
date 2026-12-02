@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '@/lib/utils/cn';
 import { TextInput, TextInputProps } from './TextInput';
 
-export interface DatePickerProps extends Omit<TextInputProps, 'type'> {}
+export type DatePickerProps = Omit<TextInputProps, 'type'>;
 
 export const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
   (props, ref) => {

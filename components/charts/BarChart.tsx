@@ -2,13 +2,14 @@
 
 import React from 'react';
 import { BarChart as RechartsBarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import type { ChartDatum, ChartValue } from './types';
 
 export interface BarChartProps {
-  data: any[];
+  data: ChartDatum[];
   categories: string[];
   index: string;
   colors?: string[];
-  valueFormatter?: (value: any) => string;
+  valueFormatter?: (value: ChartValue) => string;
   layout?: 'horizontal' | 'vertical';
   stacked?: boolean;
   className?: string;

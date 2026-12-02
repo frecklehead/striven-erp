@@ -1,6 +1,17 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useSyncExternalStore } from 'react';
+
+const emptySubscribe = () => () => {};
+
+/** True after hydration, false during server rendering. */
+function useMounted() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+}
 
 type LayoutContextType = {
   isSidebarCollapsed: boolean;
@@ -14,29 +25,34 @@ const LayoutContext = createContext<LayoutContextType | undefined>(undefined);
 export function LayoutProvider({ children }: { children: React.ReactNode }) {
   const [isSidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
   useEffect(() => {
-    setMounted(true);
     const saved = localStorage.getItem('sidebarCollapsed');
-    if (saved) {
-      setSidebarCollapsed(saved === 'true');
-    }
-    
+
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
       if (window.innerWidth < 1280 && window.innerWidth >= 768) {
         setSidebarCollapsed(true);
       } else if (window.innerWidth >= 1280) {
-        const saved = localStorage.getItem('sidebarCollapsed');
-        if (saved) setSidebarCollapsed(saved === 'true');
+        const stored = localStorage.getItem('sidebarCollapsed');
+        if (stored) setSidebarCollapsed(stored === 'true');
         else setSidebarCollapsed(false);
       }
     };
-    
-    handleResize();
+
+    // Defer the initial sync out of the effect body to avoid a synchronous
+    // setState during commit, then keep listening for resize events.
+    const timer = setTimeout(() => {
+      if (saved) setSidebarCollapsed(saved === 'true');
+      handleResize();
+    }, 0);
+
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   const toggleSidebar = () => {
